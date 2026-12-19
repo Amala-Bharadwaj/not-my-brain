@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not My Brain</title>
+<meta name="description" content="A brain-computer interface trained on other people, tested on you. 105 real EEG volunteers from PhysioNet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2213%22 fill=%22%23f4eee3%22 stroke=%22%231c1a17%22 stroke-width=%223%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%23e0532f%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Not <em>My</em> Brain</h1>
+    <p>A brain-computer interface reads imagined hand movements from EEG. Pick a real volunteer and see whether an interface trained on <span class="nothers">104</span> other people works for them, or only one trained on their own brain.</p>
+  </div>
+  <nav class="picker" aria-label="Choose a volunteer">
+    <button id="prev" aria-label="Previous volunteer">&larr;</button>
+    <label>Volunteer
+      <select id="vol"></select>
+    </label>
+    <button id="next" aria-label="Next volunteer">&rarr;</button>
+    <button id="random" class="ghost">Surprise me</button>
+  </nav>
+</header>
+
+<main class="grid">
+  <section class="card head-card">
+    <div class="card-title">
+      <h2>The map the AI reads</h2>
+      <div class="seg" role="group" aria-label="Which spatial pattern">
+        <button data-p="0" class="on">Pattern 1</button>
+        <button data-p="1">Pattern 2</button>
+      </div>
+    </div>
+    <canvas id="head" width="520" height="520" aria-label="Scalp map of the volunteer's spatial pattern"></canvas>
+    <p class="note" id="head-note">Each dot is one of 64 electrodes on the scalp, seen from above with the nose at the top. Darker red marks where the brain signal the classifier relies on is strongest for this volunteer.</p>
+    <div class="mu">
+      <h3>The mu rhythm, measured</h3>
+      <p class="note">Imagining a hand movement quiets the 8 to 13 Hz mu rhythm over the motor cortex on the opposite side. Bars show the change in mu power from rest, in decibels. Below zero means quieter.</p>
+      <svg id="mu" viewBox="0 -40 460 210" role="img" aria-label="Mu power change at C3 and C4"></svg>
+      <p class="caption" id="mu-caption"></p>
+    </div>
+  </section>
+
+  <section class="card acc-card">
+    <h2>Does it work for this person?</h2>
+    <div class="acc" id="acc"></div>
+    <p class="verdict" id="verdict"></p>
+    <div class="calib">
+      <h3>Calibrate: add this person's own trials</h3>
+      <p class="note">The interface starts from the other <span class="nothers">104</span> people and adds some of this volunteer's own recorded trials. Accuracy is measured on 14 held-out trials, averaged over 10 random splits.</p>
+      <div class="slider">
+        <input type="range" id="k" min="0" max="4" step="1" value="0" aria-label="Number of calibration trials">
+        <div class="ticks"><span>0</span><span>4</span><span>10</span><span>20</span><span>30</span></div>
+      </div>
+      <svg id="curve" viewBox="0 -36 460 246" role="img" aria-label="Accuracy as calibration trials are added"></svg>
+      <p class="caption" id="curve-caption"></p>
+    </div>
+  </section>
+
+  <section class="card pop-card">
+    <h2>All <span id="nvol"></span> volunteers</h2>
+    <p class="note">Each dot is one person. Across: accuracy when trained only on everyone else. Up: accuracy when trained on their own data. The shaded band is what a coin could reach by luck. Click any dot.</p>
+    <svg id="scatter" viewBox="0 0 520 520" role="img" aria-label="Scatter plot of accuracy trained on others versus trained on self"></svg>
+    <div class="counts" id="counts"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Data: EEG Motor Movement/Imagery Dataset (Schalk et al., 2004), PhysioNet, 64-channel EEG at 160 Hz, runs 4, 8 and 12 (imagine opening and closing the left or right fist). Method: 7 to 30 Hz band-pass, 0.5 to 2.5 s after the cue, common spatial patterns with 4 filters and linear discriminant analysis. Chance line from a binomial test at p &lt; 0.05 for 45 trials. This is a research and teaching tool, not a medical device.</p>
+  <p><a href="how.html">How it works</a> and <a href="https://github.com/Amala-Bharadwaj/not-my-brain">code and full method on GitHub</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

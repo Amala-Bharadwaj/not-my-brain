@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not My Brain: how it works</title>
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; padding: 30px 40px; align-items: stretch; }
+  .flow .card { position: relative; }
+  .flow .card h2 { font-size: 26px; }
+  .flow .card p { font-size: 14px; margin: 6px 0; }
+  .flow .card:not(:last-child)::after { content: "\2192"; position: absolute; right: -19px; top: 44%; font: 600 22px var(--mono); }
+  .step { font: 600 13px var(--mono); color: var(--left); }
+  .tests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0 40px 30px; }
+  .tests .card h2 { font-size: 24px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><h1>How <em>Not My Brain</em> works</h1><p>From raw scalp recordings to one accuracy number per person, three ways.</p></div></header>
+<section class="flow">
+  <div class="card"><div class="step">1. Record</div><h2>PhysioNet EEG</h2><p>109 volunteers, 64 electrodes, 160 samples a second (106 used; 3 were recorded at a different rate). In runs 4, 8 and 12 a target appears on the left or right of a screen and the volunteer imagines opening and closing that fist.</p></div>
+  <div class="card"><div class="step">2. Clean</div><h2>Filter and cut</h2><p>Keep 7 to 30 Hz, the band of the mu and beta motor rhythms. Cut 0.5 to 2.5 seconds after each cue. About 45 trials per person.</p></div>
+  <div class="card"><div class="step">3. Summarize</div><h2>Covariance</h2><p>Each trial becomes a 64 by 64 table of how strongly every pair of electrodes rises and falls together, scaled so loud and quiet recordings compare fairly.</p></div>
+  <div class="card"><div class="step">4. Learn</div><h2>CSP + LDA</h2><p>Common spatial patterns find 4 electrode mixtures whose power differs most between left and right imagery. A linear discriminant draws the line between them.</p></div>
+  <div class="card"><div class="step">5. Show</div><h2>The web app</h2><p>Scalp maps, mu rhythm changes and every accuracy are precomputed in Python and drawn in the browser. No login, no server.</p></div>
+</section>
+<section class="tests">
+  <div class="card"><h2>Trained on you</h2><p>5-fold cross-validation on the person's own trials, repeated with 5 shuffles. The personal interface.</p></div>
+  <div class="card"><h2>Trained on everyone else</h2><p>Train on all other volunteers, test on every trial of the held-out person. The plug-and-play interface.</p></div>
+  <div class="card"><h2>Calibrated</h2><p>Add 4 to 30 of the person's own trials to everyone else's, test on 14 trials kept aside, average over 10 random splits.</p></div>
+</section>
+</body>
+</html>
