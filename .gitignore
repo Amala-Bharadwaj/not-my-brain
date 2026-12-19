@@ -8,3 +8,4 @@ __pycache__/
 video/
 data/extract.log
 gallery/shots.json
+devpost.md
