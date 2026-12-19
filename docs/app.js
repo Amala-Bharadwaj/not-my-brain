@@ -146,7 +146,10 @@ function drawMu() {
 
   const textbook = right[0] < left[0] && left[1] < right[1];
   const half = right[0] < left[0] || left[1] < right[1];
-  document.getElementById("mu-caption").textContent = textbook
+  const rose = [...left, ...right].every(v => v > 0);
+  document.getElementById("mu-caption").textContent = textbook && rose
+    ? `Volunteer ${current.id}'s mu rhythm got stronger, not quieter, during imagery. It rose less on the side opposite each imagined fist, so a left-right difference is still there.`
+    : textbook
     ? `Volunteer ${current.id} shows the textbook pattern: each imagined fist quiets the mu rhythm more on the opposite side of the head.`
     : half
       ? `Volunteer ${current.id} shows the textbook crossover on one side only, so the two imagined fists look less different to the classifier.`
